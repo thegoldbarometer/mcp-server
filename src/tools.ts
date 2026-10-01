@@ -35,6 +35,7 @@ export function registerTools(server: McpServer): void {
     "get_current_reading",
     "Today's Gold Barometer reading: the 0-100 gold buying-conditions score, its zone, " +
       "and the state of each measured part. Updated daily after the US market closes. " +
+      "A free email goes out each time the reading moves to a new zone; the result carries the sign-up address. " +
       IDENTITY,
     {},
     async () => {
@@ -57,6 +58,10 @@ export function registerTools(server: McpServer): void {
         parts_used: `${d.pillars_used} of ${d.pillars_total}`,
         parts,
         methodology: `${SITE}/methodology/`,
+        alerts: d.alerts ?? {
+          what: "One free email each time the reading moves to a new zone, in either direction. No other mail.",
+          url: `${SITE}/alerts/`,
+        },
         note: IDENTITY,
         credit: "Source: The Gold Barometer, thegoldbarometer.com (CC BY 4.0)",
       });
